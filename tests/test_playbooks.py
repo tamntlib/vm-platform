@@ -117,6 +117,8 @@ def test_gateway_nftables_and_dnsmasq_templates():
         "gw_iso_iface": "ens20",
     }
     nft = render("gateway-nftables.conf.j2", base_args)
+    assert "add table inet vmp_gw\ndelete table inet vmp_gw\n" in nft
+    assert "flush table inet vmp_gw" not in nft
     assert "table inet vmp_gw" in nft
     assert "set dns_internal" in nft
     assert "set dns_isolated" in nft
